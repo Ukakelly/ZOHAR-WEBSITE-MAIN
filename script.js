@@ -35,7 +35,7 @@
           const card = document.createElement("article");
           card.className = "project-card user-project";
           card.dataset.category = project.category;
-          card.innerHTML = '<div class="project-photo"><img src="' + esc(project.image || "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80") + '" alt="' + esc(project.title) + '" loading="lazy"><span class="demo-badge">Illustrative example</span></div><div class="project-body"><div class="project-meta"><span>' + esc(project.category) + '</span><span>' + esc(project.location) + '</span></div><h3>' + esc(project.title) + '</h3><p>' + esc(project.description) + '</p><div class="project-scope"><span>' + esc(project.status) + '</span></div></div>';
+          card.innerHTML = '<div class="project-photo"><img src="' + esc(project.image || "assets/commercial-office.jpg") + '" alt="' + esc(project.title) + '" loading="lazy"><span class="demo-badge">Illustrative example</span></div><div class="project-body"><div class="project-meta"><span>' + esc(project.category) + '</span><span>' + esc(project.location) + '</span></div><h3>' + esc(project.title) + '</h3><p>' + esc(project.description) + '</p><div class="project-scope"><span>' + esc(project.status) + '</span></div></div>';
           $("#projectGrid").appendChild(card);
         });
       }

@@ -62,7 +62,7 @@
     .menu-toggle { display: none; width: 43px; height: 43px; border: 1px solid var(--line); border-radius: 3px; background: white; cursor: pointer; }
     .menu-toggle svg { width: 21px; height: 21px; }
     .hero { position: relative; display: flex; min-height: 650px; align-items: center; overflow: hidden; background: var(--navy); color: white; }
-    .hero-bg { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,22,39,.94) 0%, rgba(12,27,46,.78) 45%, rgba(12,27,46,.2) 100%), url("https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=2200&q=85") center 48% / cover no-repeat; }
+    .hero-bg { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,22,39,.94) 0%, rgba(12,27,46,.78) 45%, rgba(12,27,46,.2) 100%), url("assets/hero-power-lines.jpg") center 48% / cover no-repeat; }
     .hero-grid { position: absolute; inset: auto 0 0; height: 110px; background: linear-gradient(0deg, rgba(10,22,39,.3), transparent); }
     .hero-content { position: relative; z-index: 1; width: min(720px, 75%); padding: 85px 0 120px; animation: rise .7s ease both; }
     .hero .eyebrow { color: #49cdf1; }
@@ -141,7 +141,7 @@
     .process-number { display: grid; width: 40px; height: 40px; margin-bottom: 19px; place-items: center; border: 1px solid #aad7e7; border-radius: 50%; color: var(--accent); font-family: var(--heading); font-size: 14px; font-weight: 800; }
     .process-step h3 { margin-bottom: 9px; font-size: 17px; }
     .process-step p { max-width: 220px; margin-bottom: 0; color: var(--muted); font-size: 13px; }
-    .partner { position: relative; overflow: hidden; padding: 76px 0; background: linear-gradient(105deg, rgba(13,28,47,.97), rgba(17,41,68,.93)), url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80") center / cover; color: white; }
+    .partner { position: relative; overflow: hidden; padding: 76px 0; background: linear-gradient(105deg, rgba(13,28,47,.97), rgba(17,41,68,.93)), url("assets/technology-board.jpg") center / cover; color: white; }
     .partner-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
     .partner-copy { max-width: 690px; }
     .partner h2 { margin-bottom: 13px; font-size: clamp(31px, 4vw, 44px); }
@@ -210,9 +210,12 @@
     @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
     @media (max-width: 900px) {
-      .nav-links { gap: 17px; }
-      .nav-links a:not(.btn) { font-size: 13px; }
-      .nav-links .btn { min-height: 42px; padding: 0 14px; }
+      .nav { height: 68px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; flex-direction: column; gap: 0; max-height: calc(100vh - 102px); overflow-y: auto; padding: 18px 24px 24px; background: white; box-shadow: 0 12px 20px rgba(8,20,37,.12); }
+      .nav-links.open { display: flex; }
+      .nav-links a:not(.btn) { padding: 13px 3px; border-bottom: 1px solid var(--line); font-size: 16px; }
+      .nav-links .btn { margin-top: 20px; }
       .intro-grid, .about-grid { gap: 45px; }
       .contact-grid { gap: 35px; }
       .industries-inner { grid-template-columns: 1fr 1.5fr; gap: 30px; }
@@ -220,14 +223,10 @@
     @media (max-width: 700px) {
       .wrap { width: min(100% - 36px, 540px); }
       .topbar { height: 34px; }
-      .topbar-items { gap: 13px; }
+      .topbar-inner { justify-content: center; }
+      .topbar-inner > span { display: none; }
+      .topbar-items { gap: 13px; white-space: nowrap; }
       .topbar-items span:last-child { display: none; }
-      .nav { height: 68px; }
-      .menu-toggle { display: grid; place-items: center; }
-      .nav-links { position: fixed; top: 102px; right: 0; bottom: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 18px 24px 30px; background: white; }
-      .nav-links.open { display: flex; flex-direction: column; }
-      .nav-links a:not(.btn) { padding: 15px 3px; border-bottom: 1px solid var(--line); font-size: 16px; }
-      .nav-links .btn { margin-top: 20px; }
       .hero { min-height: 690px; align-items: flex-start; }
       .hero-bg { background-position: 58% center; }
       .hero-content { width: 100%; padding: 80px 0 170px; }
